@@ -59,8 +59,10 @@ Two transports reach the same server, and both are local. Nothing leaves the mac
   port is opened, and the server lasts exactly as long as the client holds it. Prefer this where
   the client supports it.
 - **HTTP**: `arxyne mcp start` runs a server on `127.0.0.1:8100`; point the client at
-  `http://127.0.0.1:8100/mcp`. The server an ordinary CLI call starts is not this one: it stops
-  when that command exits, so start it explicitly before a client connects.
+  `http://127.0.0.1:8100/mcp`. A CLI call starts the same server when none is running: on Linux
+  with a systemd user manager it is held in a background unit that outlives the command, and
+  where no user manager answers it stops with that command, so start it explicitly before a
+  client connects.
 
 Register the full path to the binary, from `command -v arxyne`: a client that spawns a child does
 not always inherit your shell `PATH`. A second data root on the same machine needs its own
