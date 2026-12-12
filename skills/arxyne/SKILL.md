@@ -28,6 +28,10 @@ Windows. Keep it current with `pipx upgrade arxyne`.
 Then run `arxyne doctor`. It checks Python, Docker, GPU, the solver images and the workspace.
 Report what it says. If Docker is missing or not running, stop there: nothing else works.
 
+On a machine that has no solver images yet, `doctor` pulls every missing built-in image before it
+reports: several GB and several minutes, with no question asked. When one solver is all that is
+needed, `arxyne pull <name>` fetches just that one.
+
 The install cannot supply Python 3.11+ and Docker 24+ (Docker Desktop on macOS and Windows). An
 NVIDIA GPU is needed only by the GPU solvers, XLB and DoMINO.
 
@@ -52,11 +56,34 @@ is a setup gap, not a broken install. Say so once, then carry on with the CLI, w
 same server and prints the same answers. Do not retry the tools, and do not tell the user that
 Arxyne is missing.
 
-Registering the server is a choice of two transports:
+Two transports reach the same server, and both are local. Nothing leaves the machine.
 
-- **HTTP**: start it with `arxyne mcp start`, then add `http://localhost:8100/mcp` to the client.
-- **stdio**: add a server whose command is `arxyne mcp stdio`. Some clients want the full path
-  to the binary.
+- **stdio**: the client spawns `arxyne mcp stdio` as a child process and talks over its pipes. No
+  port is opened, and the server lasts exactly as long as the client holds it. Prefer this where
+  the client supports it.
+- **HTTP**: `arxyne mcp start` runs a server on `127.0.0.1:8100`; point the client at
+  `http://127.0.0.1:8100/mcp`. The server an ordinary CLI call starts is not this one: it stops
+  when that command exits, so start it explicitly before a client connects.
+
+Register the full path to the binary, from `command -v arxyne`: a client that spawns a child does
+not always inherit your shell `PATH`. A second data root on the same machine needs its own
+`ARXYNE_MCP_PORT`, because two HTTP servers cannot share 8100.
+
+OpenClaw, as one worked example. The entry is `mcp.servers.arxyne` in
+`~/.openclaw/openclaw.json`:
+
+```json
+{ "transport": "stdio", "command": "/home/<you>/.local/bin/arxyne", "args": ["mcp", "stdio"] }
+```
+
+`openclaw mcp add arxyne --command <path> --arg mcp --arg stdio` writes the same entry, but it
+refuses while the gateway holds the config; either stop the gateway first, or have the agent
+write it. `openclaw mcp reload` then makes it available without a restart.
+
+The server carries four tools this file does not otherwise name. `get_solver_inputs` gives the
+keys a run may set. A result from `simulate` is not saved until `save_results` writes it, and that
+write is where the gate verdict is recorded. `freeze_product_release` and
+`clean_product_history` replace or remove what an earlier call created.
 
 The same work, either way:
 
@@ -65,6 +92,7 @@ The same work, either way:
 | List solvers | `list_solvers` | `arxyne solver list` |
 | List products | `list_products` | `arxyne products` |
 | Run a case | `simulate` | `arxyne run --domain <domain> --product <name>` |
+| Save a run to the record | `save_results` | `arxyne run` writes it |
 | Read a result | `get_product_results` | `arxyne results --product <name>` |
 | Record a value | `set_product_value` | `arxyne case set KEY=VALUE --source '<source>'` |
 
