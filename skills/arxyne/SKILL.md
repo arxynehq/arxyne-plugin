@@ -1,9 +1,11 @@
 ---
 name: arxyne
-description: Run an engineering simulation on this machine with the free Arxyne CLI and its MCP server, and read each result with its provenance. Covers aerodynamics with OpenFOAM, vehicle dynamics, structures and FEA, thermal, acoustics and NVH, crash, rotating machinery and electromagnetics. Use when a CFD or FEA case is asked for, when the numbers and provenance of a past run are needed, or when the user wants to run a solver image they built.
+description: One record for every physical product, from design intent to the field and back. Run an engineering simulation on this machine with the free Arxyne CLI and its MCP server, and read each result with its provenance. Covers aerodynamics with OpenFOAM, vehicle dynamics, structures and FEA, thermal, acoustics and NVH, crash, rotating machinery and electromagnetics. Use when a CFD or FEA case is asked for, when the numbers and provenance of a past run are needed, or when the user wants to run a solver image they built.
 ---
 
 # Arxyne
+
+One record for every physical product, from design intent to the field and back.
 
 Arxyne runs an engineering simulation on this machine with Docker, and keeps the result in a
 product record that other runs read. The CLI and its MCP server are free, need no account, and
