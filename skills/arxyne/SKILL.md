@@ -17,15 +17,10 @@ send nothing off the machine.
 arxyne --version
 ```
 
-If that fails, install it. On Linux or macOS the one-line installer does the Python, pipx, Docker
-and PATH work for you:
-
-```bash
-curl -fsSL https://arxyne.com/install.sh | bash
-```
-
-Or install it directly: `pipx install arxyne` on Linux or macOS, `pip install arxyne` on
-Windows. Keep it current with `pipx upgrade arxyne`.
+If that fails, install it from PyPI: `pipx install arxyne` on Linux or macOS, `pip install
+arxyne` on Windows. `pipx ensurepath` puts the binary on your PATH after the first install, and
+`pipx upgrade arxyne` keeps it current. The package carries no install script and asks for no
+elevated permission.
 
 Then run `arxyne doctor`. It checks Python, Docker, GPU, the solver images and the workspace.
 Report what it says. If Docker is missing or not running, stop there: nothing else works.
