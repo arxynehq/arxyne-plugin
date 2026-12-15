@@ -1,9 +1,11 @@
 # Arxyne
 
-Run engineering simulations from a conversation, on your own machine.
+One record for every physical product, from design intent to the field and back.
 
-Arxyne dispatches a solver, records the run, and reads the result back. Eleven
-solvers ship: OpenFOAM, XLB and SU2 for aerodynamics, DoMINO as an ML surrogate,
+Every engineering simulation, on one record.
+
+Run engineering simulations from a conversation, on your own machine. Arxyne dispatches a solver,
+records the run, and reads the result back. Twelve solvers ship: OpenFOAM, XLB and SU2 for aerodynamics, DoMINO as an ML surrogate,
 Chrono for vehicle dynamics, CalculiX for structures, Palace for
 electromagnetics, OpenCourant for crash, OpenLB and openCFS for acoustics, and
 Elmer for thermal multiphysics. Each run carries a record — the case, the
